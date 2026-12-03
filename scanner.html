@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scanner Token Base — Indicatori de risc | AMGF</title>
+  <meta name="description" content="Scanner gratuit pentru tokenuri pe reteaua Base: ownership, test de vanzare (honeypot), taxe, lichiditate blocata si concentrarea detinatorilor. Date automate, nu sfat de investitii.">
+  <link rel="canonical" href="https://amgf-finance.com/scanner.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Scanner Token Base — AMGF">
+  <meta property="og:description" content="Verifica gratuit indicatorii de risc ai unui token de pe reteaua Base inainte sa interactionezi cu el.">
+  <meta property="og:url" content="https://amgf-finance.com/scanner.html">
+  <meta property="og:image" content="https://amgf-finance.com/og-image.png">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"AMGF Scanner Token Base","url":"https://amgf-finance.com/scanner.html","applicationCategory":"SecurityApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"inLanguage":["ro","en","fr","ru"]}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0a0a0a; color: #bdbdbd; font-family: 'Inter', Arial, sans-serif; overflow-x: hidden; }
+    header { background: #111111; padding: 2rem 0 1.5rem 0; text-align: center; border-bottom: 3px solid #e2b13c; box-shadow: 0 4px 16px #0009; }
+    .logo-img { max-width: 120px; margin-bottom: 0.8rem; filter: drop-shadow(0 0 18px #e2b13c99); }
+    h1 { color: #e2b13c; font-family: 'Montserrat', sans-serif; font-size: 2.2rem; letter-spacing: 3px; font-weight: 700; text-shadow: 0 0 10px #e2b13c, 0 0 25px #000c; }
+    .subtitle { font-size: 1.1rem; color: #fff; letter-spacing: 1.5px; font-weight: 400; margin-top: 0.3rem; }
+    nav { margin: 1.5rem 0 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+    nav a { color: #e2b13c; text-decoration: none; margin: 0 0.8rem; font-size: 1rem; font-weight: 600; letter-spacing: 1px; padding-bottom: 4px; border-bottom: 2px solid transparent; transition: color 0.3s, border-bottom 0.3s; }
+    nav a:hover { color: #fff; border-bottom: 2px solid #e2b13c; }
+    #language-toggle { background: #222; color: #e2b13c; border: 1px solid #e2b13c; padding: 0.5rem 1rem; cursor: pointer; border-radius: 6px; font-weight: 600; transition: background 0.3s, color 0.3s; margin-top: 1.5rem; display: inline-block; }
+    #language-toggle:hover { background: #e2b13c; color: #121212; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
+    section { padding: 2.5rem 0 1.5rem 0; }
+    .card { background: #111111; border: 1px solid #e2b13c33; border-radius: 12px; padding: 1.8rem; box-shadow: 0 2px 20px #0007; margin-bottom: 1.5rem; }
+    .intro { color: #bdbdbd; line-height: 1.6; margin-bottom: 1.2rem; }
+    .scan-form { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .scan-form input { flex: 1 1 320px; background: #0a0a0a; color: #fff; border: 1px solid #e2b13c55; border-radius: 8px; padding: 0.9rem 1rem; font-size: 1rem; font-family: monospace; }
+    .scan-form input:focus { outline: none; border-color: #e2b13c; }
+    .btn { background: #e2b13c; color: #111; border: none; padding: 0.9rem 1.6rem; border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer; }
+    .btn:hover { background: #fff; }
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+    .btn-outline { background: transparent; color: #e2b13c; border: 1px solid #e2b13c; padding: 0.5rem 1rem; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.85rem; }
+    .btn-outline:hover { background: #e2b13c; color: #111; }
+    .example { margin-top: 0.8rem; font-size: 0.85rem; color: #888; }
+    .example a { color: #e2b13c; cursor: pointer; text-decoration: underline; }
+    .status { margin-top: 1rem; min-height: 1.2rem; font-size: 0.95rem; }
+    .status.err { color: #f44336; }
+    .token-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.2rem; }
+    .token-name { font-family: 'Montserrat', sans-serif; color: #e2b13c; font-size: 1.4rem; font-weight: 700; word-break: break-word; }
+    .token-addr { font-family: monospace; font-size: 0.8rem; color: #888; word-break: break-all; margin-top: 0.3rem; }
+    .summary { padding: 0.8rem 1rem; border-radius: 8px; margin-bottom: 1.2rem; font-weight: 600; }
+    .row { display: flex; gap: 0.9rem; align-items: flex-start; padding: 0.9rem 0; border-top: 1px solid #ffffff10; }
+    .dot { flex: 0 0 14px; height: 14px; border-radius: 50%; margin-top: 0.25rem; }
+    .lvl-green { background: #4caf50; }
+    .lvl-yellow { background: #ff9800; }
+    .lvl-red { background: #f44336; }
+    .lvl-grey { background: #555; }
+    .sum-green { background: #1a3a1a; color: #4caf50; border: 1px solid #4caf5055; }
+    .sum-yellow { background: #2a1a0a; color: #ff9800; border: 1px solid #ff980055; }
+    .sum-red { background: #2a0e0e; color: #f44336; border: 1px solid #f4433655; }
+    .row-title { color: #fff; font-weight: 600; }
+    .row-desc { font-size: 0.88rem; color: #999; margin-top: 0.2rem; line-height: 1.5; }
+    .disclaimer { font-size: 0.82rem; color: #777; line-height: 1.6; }
+    .links { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1rem; }
+    .links a { color: #e2b13c; text-decoration: none; border: 1px solid #e2b13c55; border-radius: 8px; padding: 0.6rem 1rem; font-weight: 600; font-size: 0.9rem; }
+    .links a:hover { background: #e2b13c; color: #111; }
+    .hidden { display: none; }
+    footer { background: #111111; padding: 2.5rem 1rem; border-top: 3px solid #e2b13c; margin-top: 4rem; text-align: center; }
+    footer p { font-size: 0.95rem; color: #888; margin-bottom: 0.5rem; }
+    footer a { color: #e2b13c; }
+    @media (max-width: 600px) {
+      h1 { font-size: 1.6rem; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <img src="AMGF.jpg" alt="AMGF Logo" class="logo-img" onerror="this.style.display='none'" />
+    <h1 data-i18n="sc-title">SCANNER TOKEN BASE</h1>
+    <p class="subtitle" data-i18n="sc-subtitle">Indicatori de risc · gratuit · fără cont</p>
+    <nav>
+      <a href="index.html" data-i18n="nav-home">🏠 Acasă</a>
+      <a href="stats.html" data-i18n="nav-stats">Statistici</a>
+      <a href="whitepaper.html" data-i18n="nav-whitepaper">Whitepaper</a>
+    </nav>
+    <button id="language-toggle">RO / EN / FR / RU</button>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <section>
+      <div class="card">
+        <p class="intro" data-i18n="sc-intro">Lipește adresa de contract a unui token de pe rețeaua Base. Primești un raport simplu cu indicatorii de risc cei mai importanți, înainte să interacționezi cu el.</p>
+        <form class="scan-form" id="scan-form" autocomplete="off">
+          <input id="addr" type="text" inputmode="text" spellcheck="false" placeholder="0x..." aria-label="Contract address" />
+          <button class="btn" id="scan-btn" type="submit" data-i18n="sc-btn">Verifică</button>
+        </form>
+        <p class="example"><span data-i18n="sc-example">Exemplu:</span> <a id="example-link">$AMGF</a></p>
+        <p class="status" id="status" aria-live="polite"></p>
+      </div>
+
+      <div class="card hidden" id="report">
+        <div class="token-head">
+          <div>
+            <div class="token-name" id="token-name"></div>
+            <div class="token-addr" id="token-addr"></div>
+          </div>
+          <button class="btn-outline" id="copy-link" type="button" data-i18n="sc-copy">🔗 Copiază linkul raportului</button>
+        </div>
+        <div class="summary" id="summary"></div>
+        <div id="rows"></div>
+        <div class="links">
+          <a id="basescan-link" target="_blank" rel="noopener" data-i18n="sc-basescan">Vezi pe BaseScan ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="disclaimer" data-i18n="sc-disclaimer">⚠️ Datele sunt generate automat de serviciul public GoPlus Security și pot fi incomplete sau întârziate. Raportul arată doar indicatori tehnici de risc: nu este o garanție de siguranță, nu este o acuzație la adresa vreunui proiect și nu reprezintă un sfat de investiții. Verifică întotdeauna și singur.</p>
+        <div class="links">
+          <a href="https://learn.amgf-finance.com" target="_blank" rel="noopener" data-i18n="sc-learn">📚 Învață să recunoști riscurile — AMGF Learn</a>
+          <a href="https://wallet.amgf-finance.com" target="_blank" rel="noopener" data-i18n="sc-wallet">🔐 Ține-ți cheile la tine — AMGF Wallet N.C.</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p>© 2026 AMGF · <a href="legal.html" data-i18n="footer-legal">Informații legale</a> · <a href="mailto:contact@amgf-finance.com">contact@amgf-finance.com</a></p>
+</footer>
+
+<script>
+const I18N = {
+  ro: {
+    "sc-title":"SCANNER TOKEN BASE","sc-subtitle":"Indicatori de risc · gratuit · fără cont",
+    "nav-home":"🏠 Acasă","nav-stats":"Statistici","nav-whitepaper":"Whitepaper",
+    "sc-intro":"Lipește adresa de contract a unui token de pe rețeaua Base. Primești un raport simplu cu indicatorii de risc cei mai importanți, înainte să interacționezi cu el.",
+    "sc-btn":"Verifică","sc-example":"Exemplu:","sc-copy":"🔗 Copiază linkul raportului","sc-copied":"✅ Link copiat",
+    "sc-basescan":"Vezi pe BaseScan ↗",
+    "sc-disclaimer":"⚠️ Datele sunt generate automat de serviciul public GoPlus Security și pot fi incomplete sau întârziate. Raportul arată doar indicatori tehnici de risc: nu este o garanție de siguranță, nu este o acuzație la adresa vreunui proiect și nu reprezintă un sfat de investiții. Verifică întotdeauna și singur.",
+    "sc-learn":"📚 Învață să recunoști riscurile — AMGF Learn","sc-wallet":"🔐 Ține-ți cheile la tine — AMGF Wallet N.C.",
+    "footer-legal":"Informații legale",
+    invalid:"Adresa nu pare validă. Trebuie să înceapă cu 0x și să aibă 42 de caractere.",
+    loading:"Se verifică…", notfound:"Nu am găsit date pentru această adresă pe Base. Poate nu e un token ERC-20 sau e foarte nou.",
+    neterr:"Serviciul de date nu răspunde acum. Încearcă din nou peste un minut.",
+    sumRed:"Indicatori de risc ridicat găsiți. Fii foarte prudent.", sumYellow:"Unele puncte cer atenție. Verifică-le înainte.", sumGreen:"Nu au fost găsiți indicatori majori de risc în datele disponibile.",
+    unknown:"Date indisponibile",
+    sellT:"Test de vânzare (honeypot)", sellRed:"Datele indică faptul că tokenul nu poate fi vândut normal.", sellRed2:"Nu poți vinde tot soldul dintr-o dată.", sellGreen:"Nu au fost detectate blocări la vânzare.",
+    taxT:"Taxe la cumpărare / vânzare", taxDesc:(b,s)=>`Cumpărare: ${b} · Vânzare: ${s}`, taxMod:" · Taxele pot fi modificate de proprietar.",
+    ownT:"Proprietar (ownership)", ownGreen:"Ownership renunțat: nimeni nu mai controlează contractul.", ownYellow:"Contractul are încă un proprietar care poate face modificări.", ownRed:"Proprietar ascuns sau ownership care poate fi recuperat.",
+    codeT:"Cod sursă verificat", codeGreen:"Codul contractului este public și verificat.", codeRed:"Codul nu este verificat public: nu se poate vedea ce face contractul.", proxy:" Contractul este de tip proxy: verifică dacă poate fi actualizat.",
+    mintT:"Emitere de tokeni noi (mint)", mintGreen:"Nu se pot emite tokeni noi.", mintYellow:"Contractul permite emiterea de tokeni noi.",
+    ctrlT:"Funcții de control", ctrlGreen:"Fără pauză de transferuri, blacklist sau modificare de solduri.", ctrlFound:"Găsite: ",
+    pause:"pauză transferuri", black:"blacklist", balance:"proprietarul poate modifica solduri",
+    lpT:"Lichiditate blocată", lpDesc:(p)=>`${p} din lichiditate este blocată sau arsă.`, lpNone:"Nu a fost găsită lichiditate pe un DEX.",
+    topT:"Concentrarea deținătorilor", topDesc:(p,n)=>`Primii 10 deținători (fără adrese blocate/arse și fără pool-uri) au ${p} din tokeni.${n?` Deținători: ${n}.`:""}`
+  },
+  en: {
+    "sc-title":"BASE TOKEN SCANNER","sc-subtitle":"Risk indicators · free · no account",
+    "nav-home":"🏠 Home","nav-stats":"Stats","nav-whitepaper":"Whitepaper",
+    "sc-intro":"Paste the contract address of a token on the Base network. You get a simple report with the most important risk indicators before you interact with it.",
+    "sc-btn":"Check","sc-example":"Example:","sc-copy":"🔗 Copy report link","sc-copied":"✅ Link copied",
+    "sc-basescan":"View on BaseScan ↗",
+    "sc-disclaimer":"⚠️ The data is generated automatically by the public GoPlus Security service and may be incomplete or delayed. The report only shows technical risk indicators: it is not a safety guarantee, not an accusation against any project and not investment advice. Always check for yourself too.",
+    "sc-learn":"📚 Learn to spot the risks — AMGF Learn","sc-wallet":"🔐 Keep your keys — AMGF Wallet N.C.",
+    "footer-legal":"Legal information",
+    invalid:"This address doesn't look valid. It must start with 0x and have 42 characters.",
+    loading:"Checking…", notfound:"No data found for this address on Base. It may not be an ERC-20 token, or it may be very new.",
+    neterr:"The data service is not responding right now. Try again in a minute.",
+    sumRed:"High-risk indicators found. Be very careful.", sumYellow:"Some points need attention. Check them first.", sumGreen:"No major risk indicators found in the available data.",
+    unknown:"Data unavailable",
+    sellT:"Sell test (honeypot)", sellRed:"The data indicates the token cannot be sold normally.", sellRed2:"You cannot sell your whole balance at once.", sellGreen:"No sell restrictions detected.",
+    taxT:"Buy / sell taxes", taxDesc:(b,s)=>`Buy: ${b} · Sell: ${s}`, taxMod:" · Taxes can be changed by the owner.",
+    ownT:"Ownership", ownGreen:"Ownership renounced: no one controls the contract anymore.", ownYellow:"The contract still has an owner who can make changes.", ownRed:"Hidden owner or ownership that can be taken back.",
+    codeT:"Verified source code", codeGreen:"The contract code is public and verified.", codeRed:"The code is not publicly verified: you cannot see what the contract does.", proxy:" The contract is a proxy: check whether it can be upgraded.",
+    mintT:"Minting new tokens", mintGreen:"New tokens cannot be minted.", mintYellow:"The contract allows minting new tokens.",
+    ctrlT:"Control functions", ctrlGreen:"No transfer pause, blacklist or balance changes.", ctrlFound:"Found: ",
+    pause:"transfer pause", black:"blacklist", balance:"owner can change balances",
+    lpT:"Locked liquidity", lpDesc:(p)=>`${p} of the liquidity is locked or burned.`, lpNone:"No DEX liquidity found.",
+    topT:"Holder concentration", topDesc:(p,n)=>`The top 10 holders (excluding locked/burned addresses and pools) hold ${p} of the tokens.${n?` Holders: ${n}.`:""}`
+  },
+  fr: {
+    "sc-title":"SCANNER DE TOKEN BASE","sc-subtitle":"Indicateurs de risque · gratuit · sans compte",
+    "nav-home":"🏠 Accueil","nav-stats":"Statistiques","nav-whitepaper":"Livre blanc",
+    "sc-intro":"Collez l'adresse de contrat d'un token sur le réseau Base. Vous obtenez un rapport simple avec les principaux indicateurs de risque avant d'interagir avec lui.",
+    "sc-btn":"Vérifier","sc-example":"Exemple :","sc-copy":"🔗 Copier le lien du rapport","sc-copied":"✅ Lien copié",
+    "sc-basescan":"Voir sur BaseScan ↗",
+    "sc-disclaimer":"⚠️ Les données sont générées automatiquement par le service public GoPlus Security et peuvent être incomplètes ou en retard. Le rapport montre uniquement des indicateurs techniques de risque : ce n'est ni une garantie de sécurité, ni une accusation envers un projet, ni un conseil en investissement. Vérifiez toujours par vous-même.",
+    "sc-learn":"📚 Apprenez à repérer les risques — AMGF Learn","sc-wallet":"🔐 Gardez vos clés — AMGF Wallet N.C.",
+    "footer-legal":"Informations légales",
+    invalid:"Cette adresse ne semble pas valide. Elle doit commencer par 0x et contenir 42 caractères.",
+    loading:"Vérification…", notfound:"Aucune donnée trouvée pour cette adresse sur Base. Ce n'est peut-être pas un token ERC-20, ou il est très récent.",
+    neterr:"Le service de données ne répond pas pour le moment. Réessayez dans une minute.",
+    sumRed:"Indicateurs de risque élevé trouvés. Soyez très prudent.", sumYellow:"Certains points demandent de l'attention. Vérifiez-les d'abord.", sumGreen:"Aucun indicateur de risque majeur dans les données disponibles.",
+    unknown:"Données indisponibles",
+    sellT:"Test de vente (honeypot)", sellRed:"Les données indiquent que le token ne peut pas être vendu normalement.", sellRed2:"Vous ne pouvez pas vendre tout votre solde d'un coup.", sellGreen:"Aucun blocage à la vente détecté.",
+    taxT:"Taxes à l'achat / à la vente", taxDesc:(b,s)=>`Achat : ${b} · Vente : ${s}`, taxMod:" · Les taxes peuvent être modifiées par le propriétaire.",
+    ownT:"Propriétaire (ownership)", ownGreen:"Ownership renoncé : plus personne ne contrôle le contrat.", ownYellow:"Le contrat a encore un propriétaire qui peut faire des modifications.", ownRed:"Propriétaire caché ou ownership récupérable.",
+    codeT:"Code source vérifié", codeGreen:"Le code du contrat est public et vérifié.", codeRed:"Le code n'est pas vérifié publiquement : impossible de voir ce que fait le contrat.", proxy:" Le contrat est un proxy : vérifiez s'il peut être mis à jour.",
+    mintT:"Création de nouveaux tokens (mint)", mintGreen:"Impossible de créer de nouveaux tokens.", mintYellow:"Le contrat permet de créer de nouveaux tokens.",
+    ctrlT:"Fonctions de contrôle", ctrlGreen:"Pas de pause des transferts, de liste noire ni de modification des soldes.", ctrlFound:"Trouvé : ",
+    pause:"pause des transferts", black:"liste noire", balance:"le propriétaire peut modifier les soldes",
+    lpT:"Liquidité bloquée", lpDesc:(p)=>`${p} de la liquidité est bloquée ou brûlée.`, lpNone:"Aucune liquidité trouvée sur un DEX.",
+    topT:"Concentration des détenteurs", topDesc:(p,n)=>`Les 10 premiers détenteurs (hors adresses bloquées/brûlées et pools) détiennent ${p} des tokens.${n?` Détenteurs : ${n}.`:""}`
+  },
+  ru: {
+    "sc-title":"СКАНЕР ТОКЕНОВ BASE","sc-subtitle":"Индикаторы риска · бесплатно · без аккаунта",
+    "nav-home":"🏠 Главная","nav-stats":"Статистика","nav-whitepaper":"Белая книга",
+    "sc-intro":"Вставьте адрес контракта токена в сети Base. Вы получите простой отчёт с главными индикаторами риска до того, как начнёте с ним взаимодействовать.",
+    "sc-btn":"Проверить","sc-example":"Пример:","sc-copy":"🔗 Скопировать ссылку на отчёт","sc-copied":"✅ Ссылка скопирована",
+    "sc-basescan":"Открыть в BaseScan ↗",
+    "sc-disclaimer":"⚠️ Данные автоматически получены из публичного сервиса GoPlus Security и могут быть неполными или запаздывать. Отчёт показывает только технические индикаторы риска: это не гарантия безопасности, не обвинение в адрес какого-либо проекта и не инвестиционный совет. Всегда проверяйте сами.",
+    "sc-learn":"📚 Научитесь распознавать риски — AMGF Learn","sc-wallet":"🔐 Храните ключи у себя — AMGF Wallet N.C.",
+    "footer-legal":"Правовая информация",
+    invalid:"Адрес выглядит неверным. Он должен начинаться с 0x и содержать 42 символа.",
+    loading:"Проверка…", notfound:"Данные по этому адресу в Base не найдены. Возможно, это не токен ERC-20 или он очень новый.",
+    neterr:"Сервис данных сейчас не отвечает. Попробуйте через минуту.",
+    sumRed:"Найдены индикаторы высокого риска. Будьте очень осторожны.", sumYellow:"Некоторые пункты требуют внимания. Сначала проверьте их.", sumGreen:"В доступных данных не найдено серьёзных индикаторов риска.",
+    unknown:"Данные недоступны",
+    sellT:"Тест продажи (honeypot)", sellRed:"Данные указывают, что токен нельзя продать обычным способом.", sellRed2:"Нельзя продать весь баланс сразу.", sellGreen:"Ограничений на продажу не обнаружено.",
+    taxT:"Комиссии при покупке / продаже", taxDesc:(b,s)=>`Покупка: ${b} · Продажа: ${s}`, taxMod:" · Владелец может изменить комиссии.",
+    ownT:"Владелец (ownership)", ownGreen:"Владение отозвано: контракт больше никто не контролирует.", ownYellow:"У контракта всё ещё есть владелец, который может вносить изменения.", ownRed:"Скрытый владелец или возможность вернуть владение.",
+    codeT:"Проверенный исходный код", codeGreen:"Код контракта публичен и проверен.", codeRed:"Код не проверен публично: невозможно увидеть, что делает контракт.", proxy:" Контракт является прокси: проверьте, можно ли его обновить.",
+    mintT:"Выпуск новых токенов (mint)", mintGreen:"Новые токены выпустить нельзя.", mintYellow:"Контракт позволяет выпускать новые токены.",
+    ctrlT:"Функции контроля", ctrlGreen:"Нет паузы переводов, чёрного списка или изменения балансов.", ctrlFound:"Найдено: ",
+    pause:"пауза переводов", black:"чёрный список", balance:"владелец может менять балансы",
+    lpT:"Заблокированная ликвидность", lpDesc:(p)=>`${p} ликвидности заблокировано или сожжено.`, lpNone:"Ликвидность на DEX не найдена.",
+    topT:"Концентрация держателей", topDesc:(p,n)=>`Топ-10 держателей (без заблокированных/сожжённых адресов и пулов) владеют ${p} токенов.${n?` Держателей: ${n}.`:""}`
+  }
+};
+
+const LANGS = ['ro','en','fr','ru'];
+const AMGF_TOKEN = '0x64bfE8A8C23b896ab810e2a051cC6E5F0C2ac765';
+const ZERO = /^0x0{40}$/i;
+const DEAD = /^0x0{36}dead$/i;
+let lang = 'ro';
+let lastData = null;
+let lastAddr = '';
+
+function T() { return I18N[lang] || I18N.ro; }
+
+function applyLang() {
+  const t = T();
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (typeof t[k] === 'string') el.textContent = t[k];
+  });
+  const btn = document.getElementById('language-toggle');
+  btn.textContent = LANGS.map(l => l === lang ? '[' + l.toUpperCase() + ']' : l.toUpperCase()).join(' / ');
+  if (lastData) render(lastAddr, lastData);
+}
+
+function initLang() {
+  let saved = null;
+  try { saved = localStorage.getItem('amgf-lang'); } catch (e) {}
+  if (saved && LANGS.includes(saved)) lang = saved;
+  else {
+    const b = (navigator.language || 'ro').slice(0, 2).toLowerCase();
+    if (LANGS.includes(b)) lang = b;
+  }
+  document.getElementById('language-toggle').addEventListener('click', () => {
+    lang = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length];
+    try { localStorage.setItem('amgf-lang', lang); } catch (e) {}
+    applyLang();
+  });
+  applyLang();
+}
+
+function setStatus(msg, isErr) {
+  const el = document.getElementById('status');
+  el.textContent = msg || '';
+  el.className = 'status' + (isErr ? ' err' : '');
+}
+
+const is1 = v => String(v) === '1';
+const known = v => v !== undefined && v !== null && v !== '';
+const pct = n => (Math.round(n * 1000) / 10).toLocaleString(lang) + '%';
+
+function evaluate(d) {
+  const t = T();
+  const rows = [];
+
+  // 1. Test de vânzare
+  if (!known(d.is_honeypot) && !known(d.cannot_sell_all)) rows.push(['grey', t.sellT, t.unknown]);
+  else if (is1(d.is_honeypot)) rows.push(['red', t.sellT, t.sellRed]);
+  else if (is1(d.cannot_sell_all)) rows.push(['red', t.sellT, t.sellRed2]);
+  else rows.push(['green', t.sellT, t.sellGreen]);
+
+  // 2. Taxe
+  if (!known(d.buy_tax) && !known(d.sell_tax)) rows.push(['grey', t.taxT, t.unknown]);
+  else {
+    const b = Number(d.buy_tax || 0), s = Number(d.sell_tax || 0), mx = Math.max(b, s);
+    const lvl = mx > 0.1 ? 'red' : (mx > 0 || is1(d.slippage_modifiable)) ? 'yellow' : 'green';
+    rows.push([lvl, t.taxT, t.taxDesc(pct(b), pct(s)) + (is1(d.slippage_modifiable) ? t.taxMod : '')]);
+  }
+
+  // 3. Ownership
+  const owner = d.owner_address || '';
+  if (is1(d.hidden_owner) || is1(d.can_take_back_ownership)) rows.push(['red', t.ownT, t.ownRed]);
+  else if (!known(d.owner_address) && !known(d.hidden_owner)) rows.push(['grey', t.ownT, t.unknown]);
+  else if (!owner || ZERO.test(owner) || DEAD.test(owner)) rows.push(['green', t.ownT, t.ownGreen]);
+  else rows.push(['yellow', t.ownT, t.ownYellow]);
+  const ownerActive = owner && !ZERO.test(owner) && !DEAD.test(owner);
+
+  // 4. Cod verificat (+ proxy)
+  if (!known(d.is_open_source)) rows.push(['grey', t.codeT, t.unknown]);
+  else if (!is1(d.is_open_source)) rows.push(['red', t.codeT, t.codeRed]);
+  else rows.push([is1(d.is_proxy) ? 'yellow' : 'green', t.codeT, t.codeGreen + (is1(d.is_proxy) ? t.proxy : '')]);
+
+  // 5. Mint
+  if (!known(d.is_mintable)) rows.push(['grey', t.mintT, t.unknown]);
+  else if (is1(d.is_mintable)) rows.push([ownerActive ? 'red' : 'yellow', t.mintT, t.mintYellow]);
+  else rows.push(['green', t.mintT, t.mintGreen]);
+
+  // 6. Funcții de control
+  const found = [];
+  if (is1(d.transfer_pausable)) found.push(t.pause);
+  if (is1(d.is_blacklisted)) found.push(t.black);
+  if (is1(d.owner_change_balance)) found.push(t.balance);
+  if (!known(d.transfer_pausable) && !known(d.is_blacklisted) && !known(d.owner_change_balance)) rows.push(['grey', t.ctrlT, t.unknown]);
+  else if (found.length) rows.push([is1(d.owner_change_balance) ? 'red' : 'yellow', t.ctrlT, t.ctrlFound + found.join(', ')]);
+  else rows.push(['green', t.ctrlT, t.ctrlGreen]);
+
+  // 7. Lichiditate blocată
+  const lp = Array.isArray(d.lp_holders) ? d.lp_holders : [];
+  if (!lp.length) rows.push(['grey', t.lpT, t.lpNone]);
+  else {
+    const locked = lp.reduce((sum, h) => sum + ((is1(h.is_locked) || ZERO.test(h.address || '') || DEAD.test(h.address || '')) ? Number(h.percent || 0) : 0), 0);
+    rows.push([locked >= 0.9 ? 'green' : locked >= 0.5 ? 'yellow' : 'red', t.lpT, t.lpDesc(pct(Math.min(locked, 1)))]);
+  }
+
+  // 8. Concentrarea deținătorilor
+  const holders = Array.isArray(d.holders) ? d.holders : [];
+  if (!holders.length) rows.push(['grey', t.topT, t.unknown]);
+  else {
+    const free = holders.filter(h => !is1(h.is_locked) && !is1(h.is_contract) && !ZERO.test(h.address || '') && !DEAD.test(h.address || ''));
+    const top = free.slice(0, 10).reduce((sum, h) => sum + Number(h.percent || 0), 0);
+    rows.push([top > 0.5 ? 'red' : top > 0.25 ? 'yellow' : 'green', t.topT, t.topDesc(pct(Math.min(top, 1)), d.holder_count)]);
+  }
+  return rows;
+}
+
+function render(addr, d) {
+  const t = T();
+  const rows = evaluate(d);
+  const name = [d.token_name, d.token_symbol ? '(' + d.token_symbol + ')' : ''].filter(Boolean).join(' ') || addr;
+  document.getElementById('token-name').textContent = name;
+  document.getElementById('token-addr').textContent = addr;
+  document.getElementById('basescan-link').href = 'https://basescan.org/token/' + addr;
+
+  const levels = rows.map(r => r[0]);
+  const sum = levels.includes('red') ? 'red' : levels.includes('yellow') ? 'yellow' : 'green';
+  const sEl = document.getElementById('summary');
+  sEl.className = 'summary sum-' + sum;
+  sEl.textContent = sum === 'red' ? t.sumRed : sum === 'yellow' ? t.sumYellow : t.sumGreen;
+
+  const box = document.getElementById('rows');
+  box.textContent = '';
+  rows.forEach(([lvl, title, desc]) => {
+    const row = document.createElement('div'); row.className = 'row';
+    const dot = document.createElement('span'); dot.className = 'dot lvl-' + lvl;
+    const txt = document.createElement('div');
+    const h = document.createElement('div'); h.className = 'row-title'; h.textContent = title;
+    const p = document.createElement('div'); p.className = 'row-desc'; p.textContent = desc;
+    txt.append(h, p); row.append(dot, txt); box.append(row);
+  });
+  document.getElementById('report').classList.remove('hidden');
+}
+
+async function scan(raw) {
+  const t = T();
+  const addr = (raw || '').trim();
+  if (!/^0x[a-fA-F0-9]{40}$/.test(addr)) { setStatus(t.invalid, true); return; }
+  const btn = document.getElementById('scan-btn');
+  btn.disabled = true;
+  setStatus(t.loading);
+  document.getElementById('report').classList.add('hidden');
+  try {
+    const r = await fetch('https://api.gopluslabs.io/api/v1/token_security/8453?contract_addresses=' + addr.toLowerCase());
+    if (!r.ok) throw new Error('http ' + r.status);
+    const j = await r.json();
+    const d = j && j.result ? (j.result[addr.toLowerCase()] || null) : null;
+    if (!d) { lastData = null; setStatus(T().notfound, true); return; }
+    lastData = d; lastAddr = addr;
+    setStatus('');
+    render(addr, d);
+    const url = new URL(window.location.href);
+    url.searchParams.set('address', addr);
+    history.replaceState(null, '', url.toString());
+  } catch (e) {
+    console.warn(e);
+    lastData = null;
+    setStatus(T().neterr, true);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+document.getElementById('scan-form').addEventListener('submit', e => {
+  e.preventDefault();
+  scan(document.getElementById('addr').value);
+});
+document.getElementById('example-link').addEventListener('click', () => {
+  document.getElementById('addr').value = AMGF_TOKEN;
+  scan(AMGF_TOKEN);
+});
+document.getElementById('copy-link').addEventListener('click', async () => {
+  const btn = document.getElementById('copy-link');
+  try {
+    await navigator.clipboard.writeText(window.location.href);
+    btn.textContent = T()['sc-copied'];
+    setTimeout(() => { btn.textContent = T()['sc-copy']; }, 2000);
+  } catch (e) { console.warn(e); }
+});
+
+initLang();
+const preset = new URLSearchParams(window.location.search).get('address');
+if (preset) {
+  document.getElementById('addr').value = preset;
+  scan(preset);
+}
+</script>
+</body>
+</html>

@@ -25,6 +25,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://amgf-finance.com/scanner.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://amgf-finance.com/legal.html</loc>
     <lastmod>2026-10-23</lastmod>
     <changefreq>yearly</changefreq>

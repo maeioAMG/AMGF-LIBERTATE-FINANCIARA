@@ -8,6 +8,7 @@
 - [Cartea Alba](https://amgf-finance.com/whitepaper.html): whitepaper complet v1.0 - misiune, tokenomics, trezoreria ecosistemului, aspecte tehnice
 - [Comunitate](https://amgf-finance.com/community.html): pagina comunitatii AMGF
 - [Statistici Live](https://amgf-finance.com/stats.html): dashboard live cu pret, market cap si fonduri blocate
+- [Scanner Token Base](https://amgf-finance.com/scanner.html): verificare gratuita a indicatorilor de risc ai unui token de pe Base (ownership, honeypot, taxe, lichiditate blocata, concentrarea detinatorilor); date automate GoPlus, nu sfat de investitii
 
 ## Aplicatii din ecosistem
 
