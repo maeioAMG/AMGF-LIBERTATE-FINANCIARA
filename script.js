@@ -8,7 +8,7 @@ const translations = {
   ro: {
     "nav-about":"Despre","nav-why":"De ce AMGF?","nav-links":"Link-uri Utile",
     "nav-vision":"Viziune","nav-roadmap":"Roadmap","nav-liquidity":"Transparenta",
-    "nav-tokenomics":"Tokenomics","nav-whitepaper":"Cartea Alba","nav-disclaimer":"Disclaimer",
+    "nav-tokenomics":"Tokenomics","nav-whitepaper":"Cartea Alba","nav-scanner":"🔍 Scanner Token","nav-disclaimer":"Disclaimer",
     "hero-title":"AMGF","hero-subtitle":"Libertate Financiara",
     "about-title":"Cine Suntem si De Ce AMGF?",
     "about-p1":'Salut, sunt <b>MARIUS FONDATORUL AMGF</b>, o persoana obisnuita, cu o pasiune extraordinara pentru viitorul pe care il aduc Web3 si criptomonedele. La peste 50 de ani, am explorat acest univers digital de cativa ani, participand la numeroase proiecte si airdrop-uri. Am vazut atat povesti de succes incredibile, cat si esecuri dureroase - experiente care m-au invatat enorm despre potentialul si riscurile acestui domeniu.',
@@ -74,7 +74,7 @@ const translations = {
   en: {
     "nav-about":"About","nav-why":"Why AMGF?","nav-links":"Useful Links",
     "nav-vision":"Vision","nav-roadmap":"Roadmap","nav-liquidity":"Transparency",
-    "nav-tokenomics":"Tokenomics","nav-whitepaper":"White Paper","nav-disclaimer":"Disclaimer",
+    "nav-tokenomics":"Tokenomics","nav-whitepaper":"White Paper","nav-scanner":"🔍 Token Scanner","nav-disclaimer":"Disclaimer",
     "hero-title":"AMGF","hero-subtitle":"Financial Freedom",
     "about-title":"Who We Are and Why AMGF?",
     "about-p1":'Hello, I am <b>MARIUS FOUNDER OF AMGF</b>, an ordinary person with an extraordinary passion for the future that Web3 and cryptocurrencies bring. Now past 50, I have explored this digital universe for several years, participating in numerous projects and airdrops. I have witnessed incredible success stories as well as painful failures — experiences that taught me enormously about the potential and risks of this space.',
@@ -140,7 +140,7 @@ const translations = {
   fr: {
     "nav-about":"À propos","nav-why":"Pourquoi AMGF?","nav-links":"Liens Utiles",
     "nav-vision":"Vision","nav-roadmap":"Feuille de Route","nav-liquidity":"Transparence",
-    "nav-tokenomics":"Tokenomics","nav-whitepaper":"Livre Blanc","nav-disclaimer":"Avertissement",
+    "nav-tokenomics":"Tokenomics","nav-whitepaper":"Livre Blanc","nav-scanner":"🔍 Scanner de Token","nav-disclaimer":"Avertissement",
     "hero-title":"AMGF","hero-subtitle":"Liberté Financière",
     "about-title":"Qui Sommes-Nous et Pourquoi AMGF?",
     "about-p1":'Bonjour, je suis <b>MARIUS FONDATEUR D\'AMGF</b>, une personne ordinaire avec une passion extraordinaire pour l\'avenir qu\'apportent le Web3 et les cryptomonnaies. À plus de 50 ans, j\'explore cet univers numérique depuis plusieurs années, participant à de nombreux projets et airdrops. J\'ai été témoin de succès incroyables ainsi que d\'échecs douloureux — des expériences qui m\'ont énormément appris.',
@@ -206,7 +206,7 @@ const translations = {
   ru: {
     "nav-about":"О нас","nav-why":"Почему AMGF?","nav-links":"Полезные ссылки",
     "nav-vision":"Видение","nav-roadmap":"Дорожная карта","nav-liquidity":"Прозрачность",
-    "nav-tokenomics":"Токеномика","nav-whitepaper":"Белая книга","nav-disclaimer":"Отказ от ответственности",
+    "nav-tokenomics":"Токеномика","nav-whitepaper":"Белая книга","nav-scanner":"🔍 Сканер Токенов","nav-disclaimer":"Отказ от ответственности",
     "hero-title":"AMGF","hero-subtitle":"Финансовая свобода",
     "about-title":"Кто мы и почему AMGF?",
     "about-p1":'Привет, я <b>МАРИУС ОСНОВАТЕЛЬ AMGF</b>, обычный человек с необыкновенной страстью к будущему, которое несут Web3 и криптовалюты. Мне уже за 50, и я исследую этот цифровой мир уже несколько лет, участвуя в многочисленных проектах и аирдропах.',
